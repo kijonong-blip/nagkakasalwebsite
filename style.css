@@ -1,0 +1,332 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+/* ---------- Palette: ivory, ink, bronze ---------- */
+:root {
+  --ivory: #fbf8f2;        /* page background */
+  --ivory-deep: #f3eee4;   /* alternate section band */
+  --paper: #fffdf8;        /* cards */
+  --ink: #1f2430;          /* headings, banners, footer */
+  --ink-soft: #4a4f5c;     /* body text */
+  --bronze: #7f6134;       /* buttons and small labels (4.5:1+ contrast) */
+  --bronze-dark: #6a5029;  /* button hover */
+  --bronze-light: #b89a66; /* decorative rules only */
+  --line: #e4ddd0;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { width: min(1160px, calc(100% - 44px)); margin: auto; }
+.muted { color: var(--ink-soft); }
+
+/* ---------- Top line and header ---------- */
+.topline { border-bottom: 1px solid var(--line); font-size: 11px; color: var(--ink-soft); letter-spacing: .1em; text-transform: uppercase; }
+.topline .wrap { display: flex; justify-content: space-between; padding: 9px 0; }
+
+header {
+  background: rgba(251, 248, 242, .94);
+  position: sticky; top: 0; z-index: 20;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav { height: 80px; display: flex; align-items: center; justify-content: space-between; }
+.brand { font-family: 'Playfair Display', serif; font-size: 24px; letter-spacing: .08em; color: var(--ink); }
+.brand span { display: block; font: 10px 'DM Sans', sans-serif; letter-spacing: .27em; color: var(--bronze); margin-top: -2px; }
+.links { display: flex; gap: 30px; align-items: center; font-size: 13px; color: var(--ink-soft); }
+.links a { padding: 10px 0; position: relative; transition: color .3s var(--ease); }
+.links a::after {
+  content: ""; position: absolute; left: 0; bottom: 4px; height: 1px; width: 100%;
+  background: var(--bronze); transform: scaleX(0); transform-origin: left;
+  transition: transform .35s var(--ease);
+}
+.links a:hover, .links a.active { color: var(--bronze); }
+.links a:hover::after, .links a.active::after { transform: scaleX(1); }
+.menu { display: none; border: 1px solid var(--line); background: none; font-size: 22px; width: 44px; height: 44px; border-radius: 3px; cursor: pointer; color: var(--ink); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 15px 26px; background: var(--bronze); color: #fff;
+  font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+  border: 1px solid var(--bronze);
+  transition: background .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease), color .3s var(--ease);
+}
+.btn:hover { background: var(--bronze-dark); border-color: var(--bronze-dark); transform: translateY(-2px); box-shadow: 0 10px 22px rgba(31, 36, 48, .18); }
+.btn:active { transform: translateY(0); }
+.btn .arrow { transition: transform .3s var(--ease); }
+.btn:hover .arrow { transform: translateX(4px); }
+.btn.outline { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn.outline:hover { background: var(--ink); color: #fff; }
+.btn.ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .7); }
+.btn.ghost:hover { background: #fff; color: var(--ink); border-color: #fff; }
+
+/* ---------- Hero: service stated first, call to action at the forefront ---------- */
+.hero {
+  position: relative;
+  min-height: min(88vh, 780px);
+  display: flex; align-items: center;
+  color: var(--ivory);
+  background:
+    linear-gradient(90deg, rgba(20, 24, 33, .90) 0%, rgba(20, 24, 33, .62) 46%, rgba(20, 24, 33, .18) 100%),
+    url('homepage-wedding-ceremony.jpg') center 28% / cover no-repeat;
+  background-color: var(--ink);
+}
+.hero-copy { max-width: 640px; padding: 110px 0 96px; }
+.hero .eyebrow { color: #dcc69b; }
+.hero h1 {
+  font: clamp(42px, 5.6vw, 74px) / 1.05 'Playfair Display', serif;
+  font-weight: 400; margin: 18px 0 22px; letter-spacing: -.005em;
+}
+.hero .services-line {
+  font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
+  color: #dcc69b; margin: 0 0 18px;
+}
+.hero .lede { font-size: 17px; color: #ece7dc; max-width: 520px; margin: 0; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+
+/* Entrance sequence: each element of the hero rises in turn */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero .eyebrow, .hero .services-line, .hero h1, .hero .lede, .hero .actions {
+  animation: rise .9s var(--ease) both;
+}
+.hero .eyebrow { animation-delay: .05s; }
+.hero .services-line { animation-delay: .15s; }
+.hero h1 { animation-delay: .25s; }
+.hero .lede { animation-delay: .4s; }
+.hero .actions { animation-delay: .55s; }
+
+/* ---------- Page banners (About, Services, Contact) ---------- */
+.page-hero {
+  position: relative;
+  min-height: 340px;
+  display: flex; align-items: center;
+  color: var(--ivory);
+  background:
+    linear-gradient(90deg, rgba(20, 24, 33, .92) 0%, rgba(20, 24, 33, .6) 50%, rgba(20, 24, 33, .25) 100%),
+    url('https://nagkakasalph.weebly.com/uploads/1/5/2/8/152841500/baa86106-c5b5-4cea-88b0-b96e86b72a39_orig.jpg') right 10% center / auto 100% no-repeat;
+  background-color: var(--ink);
+}
+.page-hero .wrap { position: relative; z-index: 1; padding: 70px 0; }
+.page-hero .eyebrow { color: #dcc69b; animation: rise .9s var(--ease) .05s both; }
+.page-hero h1 {
+  font: clamp(40px, 5vw, 58px) / 1.1 'Playfair Display', serif;
+  font-weight: 400; margin: 10px 0 0;
+  animation: rise .9s var(--ease) .2s both;
+}
+
+/* ---------- Eyebrows, headings, sections ---------- */
+.eyebrow { text-transform: uppercase; letter-spacing: .2em; font-size: 11px; font-weight: 700; color: var(--bronze); }
+.section { padding: 96px 0; }
+.section.soft { background: var(--ivory-deep); }
+.section h2, .page-intro h2 {
+  font: clamp(32px, 3.8vw, 46px) / 1.2 'Playfair Display', serif;
+  font-weight: 400; margin: 12px 0 16px; color: var(--ink);
+}
+.section-head { text-align: center; max-width: 680px; margin: 0 auto 48px; }
+.section-head p { color: var(--ink-soft); }
+
+.intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+.intro-copy p { color: var(--ink-soft); }
+
+/* Photo with a bronze offset frame */
+.photo-frame { position: relative; padding: 0 28px 28px 0; }
+.photo-frame::after {
+  content: ""; position: absolute; right: 0; bottom: 0; width: 75%; height: 75%;
+  border: 1px solid var(--bronze-light); z-index: 0;
+}
+.photo-frame img {
+  position: relative; z-index: 1; width: 100%; height: auto; max-height: 560px;
+  object-fit: contain; background: var(--ivory-deep);
+}
+
+/* ---------- Cards and services ---------- */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.card, .service {
+  background: var(--paper); border: 1px solid var(--line); padding: 32px;
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease);
+}
+.card:hover, .service:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(31, 36, 48, .08); border-color: var(--bronze-light); }
+.card .num { font: 30px 'Playfair Display', serif; color: var(--bronze); }
+.card h3, .service h3 { font: 23px 'Playfair Display', serif; font-weight: 500; margin: 10px 0; color: var(--ink); }
+.card p { font-size: 14px; color: var(--ink-soft); margin: 0; }
+.service-list { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.service p, .service li { font-size: 14px; color: var(--ink-soft); }
+.service ul { padding-left: 20px; margin: 0; }
+.service a { color: var(--bronze); border-bottom: 1px solid transparent; transition: border-color .3s var(--ease); }
+.service a:hover { border-color: var(--bronze); }
+
+/* ---------- Gallery ---------- */
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: center; }
+.gallery img {
+  width: 100%; height: auto; max-height: 460px; object-fit: contain;
+  background: var(--ivory-deep); transition: transform .6s var(--ease);
+}
+.gallery img:hover { transform: scale(1.03); }
+
+/* ---------- Closing banner ---------- */
+.banner { padding: 80px 0; background: var(--ink); color: var(--ivory); text-align: center; }
+.banner h2 { font: 40px 'Playfair Display', serif; font-weight: 400; margin: 0 0 12px; }
+.banner p { color: #d6d2c8; margin: 0 0 24px; }
+
+/* ---------- Contact ---------- */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.contact-grid h2 { font: 42px 'Playfair Display', serif; font-weight: 400; margin: 12px 0 16px; }
+.contact-box { background: var(--paper); padding: 40px; border: 1px solid var(--line); }
+.contact-box h3 { font: 25px 'Playfair Display', serif; margin: 0 0 12px; }
+.contact-box p { color: var(--ink-soft); }
+.contact-detail { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.contact-detail a { color: var(--bronze); }
+
+/* ---------- Footer ---------- */
+footer { background: var(--ink); color: #e9e5dc; padding: 56px 0 26px; }
+.foot { display: flex; justify-content: space-between; gap: 30px; align-items: start; }
+.foot .brand { color: var(--ivory); }
+.foot .brand span { color: #dcc69b; }
+.foot p { color: #b9bcc4; font-size: 13px; max-width: 420px; }
+.foot-links { display: flex; gap: 22px; font-size: 13px; color: #d6d2c8; flex-wrap: wrap; }
+.foot-links a:hover { color: #dcc69b; }
+.copyright { border-top: 1px solid #3a4050; margin-top: 34px; padding-top: 18px; color: #9da1ac; font-size: 11px; }
+
+/* ---------- Scroll reveal (only when JavaScript is running) ---------- */
+.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .wrap { width: min(100% - 36px, 720px); }
+  .nav { height: 74px; }
+  .brand { font-size: 21px; }
+  .links { gap: 18px; }
+  .intro-grid { gap: 40px; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-grid { gap: 30px; }
+}
+
+@media (max-width: 760px) {
+  body { font-size: 15px; }
+  .topline { font-size: 9px; letter-spacing: .04em; }
+  .topline .wrap { justify-content: center; }
+  .topline .wrap span:last-child { display: none; }
+  .nav { height: 68px; }
+  .brand { font-size: 19px; letter-spacing: .055em; line-height: 1.1; }
+  .brand span { font-size: 8px; letter-spacing: .19em; }
+  .menu { display: grid; place-items: center; }
+  .links {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    padding: 8px 18px 16px; background: var(--paper);
+    border-bottom: 1px solid var(--line); box-shadow: 0 12px 18px rgba(0, 0, 0, .08);
+  }
+  .links.open { display: flex; }
+  .links a { padding: 13px 8px; border-bottom: 1px solid var(--line); }
+  .links a:last-child { border-bottom: 0; }
+  .links a::after { display: none; }
+
+  /* Hero: stronger overlay so text stays readable on the photo */
+  .hero {
+    min-height: min(92vh, 720px);
+    background:
+      linear-gradient(180deg, rgba(20, 24, 33, .78) 0%, rgba(20, 24, 33, .92) 100%),
+      url('homepage-wedding-ceremony.jpg') center 22% / cover no-repeat;
+    background-color: var(--ink);
+  }
+  .hero-copy { padding: 70px 0 60px; }
+  .hero h1 { font-size: clamp(38px, 10vw, 52px); line-height: 1.08; }
+  .hero .lede { font-size: 15px; }
+  .hero .actions .btn { width: 100%; justify-content: center; }
+
+  .section { padding: 60px 0; }
+  .section h2, .page-intro h2 { font-size: clamp(30px, 8vw, 38px); }
+  .intro-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .photo-frame { padding: 0 12px 12px 0; }
+  .cards, .service-list { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .card, .service { padding: 24px 22px; }
+  .page-hero { min-height: 260px; background-position: right 15% center, center; }
+  .page-hero .wrap { padding: 56px 0; }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .contact-box { padding: 26px 22px; }
+  .contact-detail { overflow-wrap: anywhere; }
+  .banner { padding: 60px 0; }
+  .banner h2 { font-size: 32px; }
+  footer { padding: 42px 0 22px; }
+  .foot { flex-direction: column; gap: 22px; }
+}
+
+/* ---------- Reduced motion: no movement, content still visible ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+/* ---------- v2: blush closing banner and wall-style photo gallery ---------- */
+:root { --blush: #f7e2e3; }
+.banner { background: var(--blush); color: var(--ink); }
+.banner h2 { color: var(--ink); }
+.banner p { color: var(--ink-soft); }
+.gallery-wall { columns: 3; column-gap: 16px; }
+.gallery-wall img {
+  width: 100%; height: auto; margin: 0 0 16px; break-inside: avoid;
+  background: var(--ivory-deep); transition: transform .6s var(--ease);
+}
+.gallery-wall img:hover { transform: scale(1.02); }
+@media (max-width: 760px) {
+  .gallery-wall { columns: 2; column-gap: 10px; }
+  .gallery-wall img { margin-bottom: 10px; }
+}
+@media (max-width: 420px) {
+  .gallery-wall { columns: 1; }
+}
+
+/* ---------- v3: new home hero photo ---------- */
+.hero {
+  background:
+    linear-gradient(90deg, rgba(20, 24, 33, .78) 0%, rgba(20, 24, 33, .45) 48%, rgba(20, 24, 33, .10) 100%),
+    url('hero-ai-lakeside.jpeg') center center / cover no-repeat;
+  background-color: var(--ink);
+}
+@media (max-width: 760px) {
+  .hero {
+    background:
+      linear-gradient(180deg, rgba(20, 24, 33, .72) 0%, rgba(20, 24, 33, .9) 100%),
+      url('hero-ai-lakeside.jpeg') center 30% / cover no-repeat;
+    background-color: var(--ink);
+  }
+}
+
+/* ---------- v3: baby pink banners on About, Services, Contact ---------- */
+.page-hero,
+.page-hero .eyebrow,
+.page-hero h1 { color: var(--ink); }
+.page-hero {
+  background: var(--blush);
+  background-image: none;
+}
+.page-hero .eyebrow { color: var(--bronze); }
+@media (max-width: 760px) {
+  .page-hero { background: var(--blush); background-image: none; }
+}
+
+/* ---------- v4: honest label for the illustrative hero image ---------- */
+.hero .photo-credit {
+  position: absolute; right: 18px; bottom: 14px; margin: 0; z-index: 2;
+  font-size: 11px; letter-spacing: .06em; color: rgba(255, 255, 255, .9);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .5);
+}
