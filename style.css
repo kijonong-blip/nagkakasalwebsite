@@ -330,3 +330,29 @@ footer { background: var(--ink); color: #e9e5dc; padding: 56px 0 26px; }
   font-size: 11px; letter-spacing: .06em; color: rgba(255, 255, 255, .9);
   text-shadow: 0 1px 3px rgba(0, 0, 0, .5);
 }
+
+/* ---------- Booking popup ---------- */
+.overlay{position:fixed;inset:0;background:rgba(31,36,48,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
+.overlay.open{display:flex;animation:fadeIn .3s ease}
+.modal{position:relative;background:var(--paper);width:100%;max-width:480px;max-height:92vh;overflow:auto;padding:34px 30px 30px;border:1px solid var(--line);animation:riseIn .4s var(--ease)}
+.modal .close{position:absolute;top:10px;right:12px;width:40px;height:40px;border:0;background:none;font-size:28px;line-height:1;color:var(--ink-soft);cursor:pointer}
+.modal .close:hover{color:var(--ink)}
+.modal .eyebrow{color:var(--bronze)}
+.modal h2{font:400 30px 'Playfair Display',serif;margin:10px 0 6px;color:var(--ink)}
+.modal .lead{font-size:14px;color:var(--ink-soft);margin:0 0 22px}
+.modal label{display:block;font-size:13px;font-weight:500;margin:0 0 14px;color:var(--ink)}
+.modal label span{display:block;margin-bottom:6px}
+.modal input,.modal select{width:100%;padding:12px 14px;border:1px solid var(--line);background:#fff;font:15px 'DM Sans',sans-serif;color:var(--ink);border-radius:0}
+.modal input:focus,.modal select:focus{outline:2px solid var(--bronze);outline-offset:0;border-color:var(--bronze)}
+.modal .err{color:#9a2b2b;font-size:12px;min-height:16px;margin-top:4px}
+#formError{margin:4px 0 10px}
+.modal .submit{width:100%;justify-content:center;margin-top:6px}
+.modal .submit:disabled{opacity:.7;cursor:wait;transform:none}
+.modal .privacy{font-size:12px;color:var(--ink-soft);margin:14px 0 0}
+.modal .thanks{text-align:center;padding:20px 0 6px}
+.modal .thanks[hidden]{display:none}
+.modal .thanks h2{margin-top:8px}
+.modal .thanks p{color:var(--ink-soft);font-size:15px;margin:10px 0 24px}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){ .overlay.open, .modal{animation:none} }
